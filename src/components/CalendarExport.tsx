@@ -22,10 +22,10 @@ function generateICS(teams: Team[], label: string): string {
   ];
 
   teams.forEach((team) => {
-    // Include ALL upcoming matches from the full schedule
+    // Include only upcoming matches from the full schedule
     const now = new Date();
     const allUpcoming = team.schedule.filter(
-      (m) => new Date(m.date) > now
+      (m) => m.status === "upcoming" && new Date(m.date) > now
     );
 
     allUpcoming.forEach((match) => {

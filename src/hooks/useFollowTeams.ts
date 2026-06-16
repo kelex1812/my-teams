@@ -4,22 +4,20 @@ import { useState, useEffect, useCallback } from "react";
 
 const STORAGE_KEY = "my-teams-following";
 
-function getStoredFollows(): string[] {
-  if (typeof window === "undefined") return [];
-  try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    return stored ? JSON.parse(stored) : [];
-  } catch {
-    return [];
-  }
-}
-
 export function useFollowTeams() {
-  const [followedTeamIds, setFollowedTeamIds] = useState<string[]>([]);
+  const [followedTeamIds, setFollowedTeamIds] = useState<string[]>(() => {
+    if (typeof window === "undefined") return [];
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      return stored ? JSON.parse(stored) : [];
+    } catch {
+      return [];
+    }
+  });
   const [isHydrated, setIsHydrated] = useState(false);
 
   useEffect(() => {
-    setFollowedTeamIds(getStoredFollows());
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsHydrated(true);
   }, []);
 

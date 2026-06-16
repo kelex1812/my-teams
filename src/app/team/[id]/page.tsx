@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { allTeams } from "@/data/teams";
 import type { Metadata } from "next";
@@ -53,9 +54,8 @@ export default async function TeamDetailPage({ params }: TeamDetailPageProps) {
   const now = new Date();
   const diffMs = date.getTime() - now.getTime();
 
-  const isLive = diffMs > 0 && diffMs < 30 * 60 * 1000;
-  const isUpcoming = diffMs > 30 * 60 * 1000;
-  const isPast = diffMs < 0;
+  const isLive = diffMs > 0 && diffMs < 5 * 60 * 1000;
+  const isUpcoming = diffMs > 5 * 60 * 1000;
 
   const days = Math.floor(Math.abs(diffMs) / (1000 * 60 * 60 * 24));
   const hours = Math.floor((Math.abs(diffMs) % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
@@ -79,9 +79,9 @@ export default async function TeamDetailPage({ params }: TeamDetailPageProps) {
       {/* Header */}
       <header className="border-b border-slate-800 bg-slate-900/50 backdrop-blur-sm">
         <div className="max-w-4xl mx-auto px-4 py-6">
-          <a href="/" className="text-sm text-slate-400 hover:text-white transition-colors mb-4 inline-block">
+          <Link href="/" className="text-sm text-slate-400 hover:text-white transition-colors mb-4 inline-block">
             &larr; Back to Dashboard
-          </a>
+          </Link>
           <div className="flex items-center gap-5">
             <div className="relative w-20 h-20 flex-shrink-0">
               <Image

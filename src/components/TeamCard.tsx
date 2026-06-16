@@ -82,12 +82,10 @@ function NextMatch({ match, team }: { match: Match; team: Team }) {
   const now = new Date();
   const diffMs = date.getTime() - now.getTime();
 
-  // LIVE only when match is within 30 minutes of start time
-  const isLive = diffMs > 0 && diffMs < 30 * 60 * 1000;
-  // Not yet started but more than 30 mins away
-  const isUpcoming = diffMs > 30 * 60 * 1000;
-  // Match has ended
-  const isPast = diffMs < 0;
+  // LIVE only when match is within 5 minutes of kickoff
+  const isLive = diffMs > 0 && diffMs < 5 * 60 * 1000;
+  // Not yet started but more than 5 mins away
+  const isUpcoming = diffMs > 5 * 60 * 1000;
 
   const days = Math.floor(Math.abs(diffMs) / (1000 * 60 * 60 * 24));
   const hours = Math.floor((Math.abs(diffMs) % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
