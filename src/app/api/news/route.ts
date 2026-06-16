@@ -14,31 +14,15 @@ interface NewsItem {
 }
 
 // Fetch news for a specific team
-// RSS feed sources are defined per team for news aggregation
-async function fetchNews(_teamId: string): Promise<NewsItem[]> {
-  // RSS feed sources for news aggregation
-  const feeds: Record<string, string[]> = {
-    barcelona: [
-      "https://www.fcbarcelona.com/en/football/feed",
-      "https://www.marca.com/en/football/barcelona.html",
-    ],
-    nycfc: [
-      "https://www.nycfc.com/rss-feed.xml",
-      "https://www.mlssoccer.com/rss/new-york-city-fc.xml",
-    ],
-    richmond: [
-      "https://www.richmondkickers.com/feed/",
-      "https://www.uslleagueone.com/rss/league-one.xml",
-    ],
-  };
-
-  const newsItems: NewsItem[] = [];
-
+// RSS feed sources would be parsed here in production
+//   e.g., barcelona: fcbarcelona.com, marca.com
+//   e.g., nycfc: nycfc.com, mlssoccer.com
+//   e.g., richmond: richmondkickers.com, uslleagueone.com
+async function fetchNews(): Promise<NewsItem[]> {
   // In production, we'd parse RSS feeds. For now, we return structured data
   // that gets seeded with the team data.
   // The Vercel cron job updates the seeded data file with fresh content.
-
-  return newsItems;
+  return [];
 }
 
 // GET - Fetch news for all teams
@@ -48,7 +32,7 @@ export async function GET(request: Request) {
 
   try {
     if (teamId) {
-      const news = await fetchNews(teamId);
+      const news = await fetchNews();
       return NextResponse.json({ teamId, news });
     }
 
@@ -92,8 +76,8 @@ export async function PUT(request: Request) {
   const { searchParams } = new URL(request.url);
   const teamId = searchParams.get("team");
 
-  // Refresh news for all teams or a specific one
-  await fetchNews(teamId || "all");
+  // Refresh news (placeholder — RSS parsing not yet implemented)
+  await fetchNews();
 
   return NextResponse.json({ success: true, updated: teamId || "all" });
 }

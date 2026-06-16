@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# My Teams Dashboard
+
+A Next.js sports dashboard for tracking multiple teams across different leagues. Features team standings, match countdowns, recent results, news feeds, and calendar export.
+
+## Features
+
+- **Team Dashboard** — Overview of all tracked teams with standings, next match, and recent results
+- **Team Detail Pages** — Click any team card to view full team stats, standings, match history, and news
+- **Match Countdown** — Visual countdown ring for upcoming matches, with live detection for matches within 30 minutes of kickoff
+- **Calendar Export** — Download upcoming matches as .ics calendar files
+- **Responsive Design** — Optimized for mobile and desktop with dark theme
+
+## Tech Stack
+
+- **Framework:** Next.js 15 (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
+- **Deployment:** Vercel
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18.17+ or 20+
+- npm, yarn, pnpm, or bun
+
+### Development
 
 ```bash
+# Install dependencies
+npm install
+
+# Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Open http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Building for Production
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project Structure
 
-## Learn More
+```
+src/
+├── app/
+│   ├── api/           # API routes (news, schedule)
+│   ├── team/[id]/     # Dynamic team detail pages
+│   ├── layout.tsx     # Root layout
+│   ├── page.tsx       # Main dashboard entry point
+│   └── globals.css    # Global styles
+├── components/
+│   ├── CountdownRing.tsx  # Circular countdown timer
+│   ├── CalendarExport.tsx # ICS calendar export
+│   ├── NewsFeed.tsx       # Team news items
+│   ├── StandingsTable.tsx # League standings
+│   ├── TeamCard.tsx       # Team overview card
+│   └── Dashboard.tsx      # Main dashboard layout
+└── data/
+    └── teams.ts     # Team data (crests, standings, matches, news)
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start dev server with Turbopack |
+| `npm run build` | Build for production |
+| `npm start` | Start production server |
+| `npm run lint` | Run ESLint |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deployment
 
-## Deploy on Vercel
+This project is configured for Vercel deployment.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Vercel Deploy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push code to a Git repository (GitHub, GitLab, or Bitbucket)
+2. Visit [vercel.com/new](https://vercel.com/new)
+3. Import your repository
+4. Click Deploy (no environment variables needed — the app uses seed data)
+
+### Environment Variables
+
+None required. The app runs with fully seeded data.
+
+## License
+
+MIT
